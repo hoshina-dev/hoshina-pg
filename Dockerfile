@@ -32,6 +32,7 @@ RUN set -eux; \
       "postgresql-${PG_MAJOR}" \
       "postgresql-client-${PG_MAJOR}" \
       "postgresql-contrib" \
+      "postgresql-${PG_MAJOR}-cron" \
     && rm -rf /var/lib/apt/lists/*
 
 FROM postgres-base AS postgis-stage
@@ -77,4 +78,4 @@ VOLUME ["/var/lib/postgresql/data"]
 EXPOSE 5432
 
 ENTRYPOINT ["docker-entrypoint.sh"]
-CMD ["postgres", "-c", "listen_addresses=*"]
+CMD ["postgres", "-c", "listen_addresses=*", "-c", "shared_preload_libraries=pg_cron"]
